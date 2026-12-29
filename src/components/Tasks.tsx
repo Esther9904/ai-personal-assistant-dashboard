@@ -14,7 +14,11 @@ function toDateString(date: Date) {
     return `${year}-${month}-${day}`
 }
 
-function Tasks() {
+type TasksProps = {
+    refreshKey: number
+}
+
+function Tasks({ refreshKey }: TasksProps) {
     const [tasks, setTasks] = useState<Task[]>([])
     const [title, setTitle] = useState('')
     const [priority, setPriority] = useState<Priority>('medium')
@@ -41,7 +45,7 @@ function Tasks() {
 
         loadTasks()
 
-    }, [])
+    }, [refreshKey])
 
     async function handleAdd(e: SyntheticEvent) {
         e.preventDefault()

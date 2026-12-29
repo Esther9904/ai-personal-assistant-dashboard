@@ -8,6 +8,7 @@ import Tasks from './components/Tasks'
 function App() {
   const [session, setSession] = useState<Session | null>(null)
   const [loading, setLoading] = useState(true)
+  const [tasksRefreshKey, setTasksRefreshKey] = useState(0)
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
@@ -32,8 +33,8 @@ function App() {
       <h1>AI Personal Assistant Dashboard</h1>
       <p>Signed in as {session.user.email}</p>
       <button onClick={() => supabase.auth.signOut()}>Sign Out</button>
-      <Notes />
-      <Tasks />
+      <Notes onTasksAdded={() => setTasksRefreshKey((k) => k + 1)} />
+      <Tasks refreshKey={tasksRefreshKey} />
     </div>
   )
 }

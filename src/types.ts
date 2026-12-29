@@ -18,3 +18,9 @@ export type Task = {
     created_at: string
 }
 
+export type Suggestion = {
+    title: string
+    priority: Priority
+    category: string | null
+}
+

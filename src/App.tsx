@@ -5,6 +5,7 @@ import AuthForm from './components/AuthForm'
 import Notes from './components/Notes'
 import Tasks from './components/Tasks'
 import WeeklyProgress from './components/WeeklyProgress'
+import Goals from './components/Goals'
 
 function App() {
   const [session, setSession] = useState<Session | null>(null)
@@ -40,6 +41,7 @@ function App() {
       <p>Signed in as {session.user.email}</p>
       <button onClick={() => supabase.auth.signOut()}>Sign Out</button>
       <WeeklyProgress  refreshKey={progressRefreshKey} />
+      <Goals />
       <Notes 
         onTasksAdded={() => {
           setTasksRefreshKey((k) => k + 1)

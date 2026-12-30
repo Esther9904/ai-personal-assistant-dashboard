@@ -24,3 +24,10 @@ export type Suggestion = {
     category: string | null
 }
 
+export type Goal = {
+    id: string
+    title: string
+    description: string | null
+    target_date: string | null
+    created_at: string
+}

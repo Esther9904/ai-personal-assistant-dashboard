@@ -2,23 +2,19 @@ import { useEffect, useState } from 'react'
 import type { SyntheticEvent } from 'react'
 import { supabase } from '../lib/supabase'
 import type { Priority, Task } from '../types'
+import { toDateString } from '../lib/dates'
 
 const TASK_COLUMNS = 'id, title, priority, category, due_date, is_done, completed_at, created_at'
 
 type DueFilter = 'all' | 'overdue' | 'today' | 'week' | 'none'
 
-function toDateString(date: Date) {
-    const year = date.getFullYear()
-    const month = String(date.getMonth() + 1).padStart(2, '0')
-    const day = String(date.getDate()).padStart(2, '0')
-    return `${year}-${month}-${day}`
-}
 
 type TasksProps = {
     refreshKey: number
+    onChange: () => void 
 }
 
-function Tasks({ refreshKey }: TasksProps) {
+function Tasks({ refreshKey, onChange }: TasksProps) {
     const [tasks, setTasks] = useState<Task[]>([])
     const [title, setTitle] = useState('')
     const [priority, setPriority] = useState<Priority>('medium')
@@ -72,6 +68,7 @@ function Tasks({ refreshKey }: TasksProps) {
         setPriority('medium')
         setCategory('')
         setDueDate('')
+        onChange()
     }
 
     async function handleToggle(task: Task) {
@@ -93,6 +90,7 @@ function Tasks({ refreshKey }: TasksProps) {
         }
 
         setTasks(tasks.map((t) => (t.id === task.id ? data : t )))
+        onChange()
     }
 
     async function handleDelete(id: string) {
@@ -104,6 +102,7 @@ function Tasks({ refreshKey }: TasksProps) {
         }
 
         setTasks(tasks.filter((t) => t.id !== id))
+        onChange()
     }
 
     const categories = [
